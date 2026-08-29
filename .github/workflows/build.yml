@@ -1,1 +1,27 @@
+name: Build and Sign ZXP
 
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build-zxp:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Build and Sign ZXP Package
+        uses: pudgereyem/zxp-sign-action@v1
+        with:
+          source: './com.tamo.tamofx'
+          output: 'TamoFX_Demo_V1.zxp'
+          password: 'TamoPassword123'
+
+      - name: Upload ZXP as Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TamoFX_Demo_Installer
+          path: TamoFX_Demo_V1.zxp
