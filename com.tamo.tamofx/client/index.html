@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TamoFX Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Üst Başlık -->
+        <header class="header">
+            <div class="logo-area">
+                <div class="logo-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div class="logo-text">
+                    <h1>TamoFX <span>DEMO</span></h1>
+                    <p>Free Version</p>
+                </div>
+            </div>
+            <div class="status-badge" id="hostBadge">
+                <span class="pulse-dot"></span> Hazır
+            </div>
+        </header>
+
+        <!-- Sekmeler -->
+        <nav class="nav-tabs">
+            <button class="tab-item active" onclick="switchTab('templates-tab')"><i class="fa-solid fa-font"></i> MOGRT (Yazı)</button>
+            <button class="tab-item" onclick="switchTab('sfx-tab')"><i class="fa-solid fa-volume-high"></i> SFX (Ses)</button>
+        </nav>
+
+        <!-- İçerik Alanı -->
+        <main class="content-area">
+            
+            <!-- 1. MOGRT (Yazı Şablonları) -->
+            <section id="templates-tab" class="tab-pane active">
+                <div class="category-header">
+                    <span>MOGRT Şablonları</span>
+                </div>
+                <div class="card-grid">
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-heading card-icon"></i>
+                            <div><h4>Droptex</h4><small>Başlık Şablonu</small></div>
+                        </div>
+                        <button class="btn-apply" onclick="applyMogrt('droptex.mogrt')">Ekle</button>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-clapperboard card-icon"></i>
+                            <div><h4>Jenerik</h4><small>Giriş Şablonu</small></div>
+                        </div>
+                        <button class="btn-apply" onclick="applyMogrt('jenerik.mogrt')">Ekle</button>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-keyboard card-icon"></i>
+                            <div><h4>Simple Typewriter</h4><small>Daktilo Efekti</small></div>
+                        </div>
+                        <button class="btn-apply" onclick="applyMogrt('Simple-Typewriter.mogrt')">Ekle</button>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-star card-icon"></i>
+                            <div><h4>Text Elite Preset</h4><small>Özel Yazı Stili</small></div>
+                        </div>
+                        <button class="btn-apply" onclick="applyMogrt('Text Elite Preset .mogrt')">Ekle</button>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-align-left card-icon"></i>
+                            <div><h4>Typography</h4><small>Tipografi Şablonu</small></div>
+                        </div>
+                        <button class="btn-apply" onclick="applyMogrt('Typography.mogrt')">Ekle</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. SFX (Ses Efektleri) -->
+            <section id="sfx-tab" class="tab-pane">
+                <div class="category-header">
+                    <span>Ses Efektleri</span>
+                </div>
+                <div class="card-grid">
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-wind card-icon"></i>
+                            <div><h4>Whoosh</h4><small>Hızlı Geçiş</small></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-preview" onclick="previewSfx('whoosh.mp3')"><i class="fa-solid fa-play"></i></button>
+                            <button class="btn-apply" onclick="importAudioToTimeline('whoosh.mp3')">Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-circle-dot card-icon"></i>
+                            <div><h4>Pop</h4><small>Kısa Efekt</small></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-preview" onclick="previewSfx('pop.mp3')"><i class="fa-solid fa-play"></i></button>
+                            <button class="btn-apply" onclick="importAudioToTimeline('pop.mp3')">Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-drum card-icon"></i>
+                            <div><h4>Impact</h4><small>Vurgu Sesi</small></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-preview" onclick="previewSfx('impact.mp3')"><i class="fa-solid fa-play"></i></button>
+                            <button class="btn-apply" onclick="importAudioToTimeline('impact.mp3')">Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-forward-fast card-icon"></i>
+                            <div><h4>Swoosh</h4><small>Hava Hareketi</small></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-preview" onclick="previewSfx('swoosh.mp3')"><i class="fa-solid fa-play"></i></button>
+                            <button class="btn-apply" onclick="importAudioToTimeline('swoosh.mp3')">Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-wand-magic-sparkles card-icon"></i>
+                            <div><h4>Big Anime Swing</h4><small>Anime Hareketi</small></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-preview" onclick="previewSfx('Big anime Swing SFX.mp3')"><i class="fa-solid fa-play"></i></button>
+                            <button class="btn-apply" onclick="importAudioToTimeline('Big anime Swing SFX.mp3')">Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-hand-pointer card-icon"></i>
+                            <div><h4>Flick</h4><small>Tıklama Sesi</small></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-preview" onclick="previewSfx('FLICK SFX.mp3')"><i class="fa-solid fa-play"></i></button>
+                            <button class="btn-apply" onclick="importAudioToTimeline('FLICK SFX.mp3')">Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-cloud card-icon"></i>
+                            <div><h4>Caution Ambience</h4><small>Arka Plan Sesi</small></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-preview" onclick="previewSfx('Caution - Ambience.mp3')"><i class="fa-solid fa-play"></i></button>
+                            <button class="btn-apply" onclick="importAudioToTimeline('Caution - Ambience.mp3')">Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-check card-icon"></i>
+                            <div><h4>Acceptation</h4><small>Onay Sesi</small></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-preview" onclick="previewSfx('SFX - Acceptation.mp3')"><i class="fa-solid fa-play"></i></button>
+                            <button class="btn-apply" onclick="importAudioToTimeline('SFX - Acceptation.mp3')">Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-triangle-exclamation card-icon"></i>
+                            <div><h4>Wrong Place</h4><small>Uyarı / Hata</small></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-preview" onclick="previewSfx('Wrong Place.mp3')"><i class="fa-solid fa-play"></i></button>
+                            <button class="btn-apply" onclick="importAudioToTimeline('Wrong Place.mp3')">Ekle</button>
+                        </div>
+                    </div>
+
+                    <div class="item-card">
+                        <div class="card-info">
+                            <i class="fa-solid fa-skull card-icon"></i>
+                            <div><h4>Zombie</h4><small>Efekt Sesi</small></div>
+                        </div>
+                        <div class="card-actions">
+                            <button class="btn-preview" onclick="previewSfx('Zombie SFX.mp3')"><i class="fa-solid fa-play"></i></button>
+                            <button class="btn-apply" onclick="importAudioToTimeline('Zombie SFX.mp3')">Ekle</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Durum Çubuğu -->
+        <footer class="footer">
+            <span id="statusMessage"><i class="fa-solid fa-circle-check"></i> Sistem hazır.</span>
+        </footer>
+
+    </div>
+
+    <script src="CSInterface.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
